@@ -1,0 +1,6 @@
+{
+  "name": "ProductPass",
+  "description": "Digital product identity platform for QR registration, authenticity verification, warranty management, service history tracking, and ownership transfers.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
