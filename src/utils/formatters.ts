@@ -28,6 +28,7 @@ export function formatRelativeTime(dateStr: string): string {
   const date = new Date(dateStr);
   if (Number.isNaN(date.getTime())) return dateStr;
   const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (diffSec < 0) return formatDate(dateStr);
   if (diffSec < 60) return 'Just now';
   if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
   if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
@@ -36,6 +37,7 @@ export function formatRelativeTime(dateStr: string): string {
 }
 
 export function formatCurrency(amount: number): string {
+  if (!Number.isFinite(amount)) return '$0.00';
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -44,9 +46,11 @@ export function formatCurrency(amount: number): string {
 }
 
 export function maskSerialNumber(serial: string): string {
-  if (serial.length <= 6) return serial;
-  const head = serial.slice(0, 4);
-  const tail = serial.slice(-3);
+  const trimmed = (serial ?? '').trim();
+  if (!trimmed) return '—';
+  if (trimmed.length <= 6) return trimmed;
+  const head = trimmed.slice(0, 4);
+  const tail = trimmed.slice(-3);
   return `${head}••••${tail}`;
 }
 
