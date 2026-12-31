@@ -28,8 +28,9 @@ export function StatCard({ label, value, hint, icon: Icon, to }: StatCardProps) 
   );
 
   if (to) {
+    const ariaLabel = hint ? `${label}: ${value}. ${hint}` : `${label}: ${value}`;
     return (
-      <Link to={to} className="block h-full focus-visible:rounded-2xl">
+      <Link to={to} aria-label={ariaLabel} className="block h-full focus-visible:rounded-2xl">
         {inner}
       </Link>
     );
