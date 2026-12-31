@@ -23,6 +23,10 @@ export function ProfileSettingsPage() {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    if (newPassword.length > 0 && newPassword.length < 6) {
+      showToast('Password too short', 'New password must be at least 6 characters long.', 'warning');
+      return;
+    }
     updateProfile({
       name: name.trim() || user.name,
       organization: organization.trim() || undefined,
@@ -55,8 +59,9 @@ export function ProfileSettingsPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">Full Name</label>
+            <label htmlFor="profile-name" className="block text-xs font-medium text-slate-700 mb-1.5">Full Name</label>
             <input
+              id="profile-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -64,8 +69,9 @@ export function ProfileSettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">Organization</label>
+            <label htmlFor="profile-org" className="block text-xs font-medium text-slate-700 mb-1.5">Organization</label>
             <input
+              id="profile-org"
               type="text"
               value={organization}
               onChange={(e) => setOrganization(e.target.value)}
@@ -74,9 +80,10 @@ export function ProfileSettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">Phone</label>
+            <label htmlFor="profile-phone" className="block text-xs font-medium text-slate-700 mb-1.5">Phone</label>
             <input
-              type="text"
+              id="profile-phone"
+              type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+1 (555) 000-0000"
@@ -84,8 +91,9 @@ export function ProfileSettingsPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">Location</label>
+            <label htmlFor="profile-location" className="block text-xs font-medium text-slate-700 mb-1.5">Location</label>
             <input
+              id="profile-location"
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
@@ -96,11 +104,13 @@ export function ProfileSettingsPage() {
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-700 mb-1.5">
+          <label htmlFor="profile-password" className="block text-xs font-medium text-slate-700 mb-1.5">
             New Password (leave blank to keep current)
           </label>
           <input
+            id="profile-password"
             type="password"
+            autoComplete="new-password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="Minimum 6 characters"
