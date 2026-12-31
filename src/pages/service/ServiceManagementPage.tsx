@@ -64,7 +64,7 @@ export function ServiceManagementPage() {
       serviceDate,
       status,
       replacementParts,
-      serviceCost,
+      serviceCost: Math.max(0, Number(serviceCost) || 0),
     });
     if (created) {
       showToast('Service record created', `${created.id} added to ${created.productName}.`, 'success');
@@ -91,7 +91,7 @@ export function ServiceManagementPage() {
       status: editStatus,
       description: editDesc,
       replacementParts: editParts,
-      serviceCost: Number(editCost) || 0,
+      serviceCost: Math.max(0, Number(editCost) || 0),
     });
     showToast('Service record updated', `${editing.id} set to ${editStatus}.`, 'success');
     setEditing(null);
