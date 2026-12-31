@@ -4,13 +4,28 @@ import { createSeedDatabase } from '../data/seedData';
 const DB_STORAGE_KEY = 'productpass_db_v1';
 const SESSION_STORAGE_KEY = 'productpass_session_user_id_v1';
 
+function isValidDatabaseState(value: unknown): value is DatabaseState {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Record<string, unknown>;
+  const requiredArrays = [
+    'users',
+    'products',
+    'serviceRecords',
+    'transfers',
+    'notifications',
+    'categories',
+    'verificationLogs',
+  ];
+  return requiredArrays.every((key) => Array.isArray(candidate[key]));
+}
+
 export const storageService = {
   loadDatabase(): DatabaseState {
     try {
       const raw = localStorage.getItem(DB_STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as DatabaseState;
-        if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.users)) {
+        const parsed: unknown = JSON.parse(raw);
+        if (isValidDatabaseState(parsed)) {
           return parsed;
         }
       }
