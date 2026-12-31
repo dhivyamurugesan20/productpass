@@ -240,15 +240,17 @@ export function ProductListPage() {
                             to={`/products/${p.id}`}
                             className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100"
                             title="View Details"
+                            aria-label={`View details for ${p.name}`}
                           >
-                            <Eye className="w-3.5 h-3.5" />
+                            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                           </Link>
                           <Link
                             to={`/products/${p.id}/qr`}
                             className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-slate-200 text-indigo-600 hover:bg-indigo-50"
                             title="QR Label"
+                            aria-label={`Open QR label for ${p.name}`}
                           >
-                            <QrCode className="w-3.5 h-3.5" />
+                            <QrCode className="w-3.5 h-3.5" aria-hidden="true" />
                           </Link>
                           {user?.role === 'admin' && (
                             <button
@@ -256,8 +258,9 @@ export function ProductListPage() {
                               onClick={() => setDeleteTargetId(p.id)}
                               className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-slate-200 text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"
                               title="Delete Product"
+                              aria-label={`Delete ${p.name}`}
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                           )}
                         </div>
