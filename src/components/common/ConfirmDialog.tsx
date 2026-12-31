@@ -10,6 +10,7 @@ interface ConfirmDialogProps {
   confirmLabel?: string;
   cancelLabel?: string;
   destructive?: boolean;
+  isLoading?: boolean;
 }
 
 export function ConfirmDialog({
@@ -21,6 +22,7 @@ export function ConfirmDialog({
   confirmLabel = 'Confirm',
   cancelLabel = 'Cancel',
   destructive = false,
+  isLoading = false,
 }: ConfirmDialogProps) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidthClass="max-w-md">
@@ -29,17 +31,20 @@ export function ConfirmDialog({
         <button
           type="button"
           onClick={onClose}
-          className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+          disabled={isLoading}
+          className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           {cancelLabel}
         </button>
         <button
           type="button"
+          disabled={isLoading}
           onClick={() => {
+            if (isLoading) return;
             onConfirm();
             onClose();
           }}
-          className={`px-4 py-2 text-sm font-medium text-white rounded-lg cursor-pointer whitespace-nowrap ${
+          className={`px-4 py-2 text-sm font-medium text-white rounded-lg disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap ${
             destructive
               ? 'bg-red-600 hover:bg-red-700'
               : 'bg-slate-900 hover:bg-slate-800'
