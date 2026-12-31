@@ -276,7 +276,14 @@ export function ProductDetailsPage() {
               </span>
               <span>End: {formatDate(product.warrantyEndDate)}</span>
             </div>
-            <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div
+              role="progressbar"
+              aria-label={`Warranty elapsed for ${product.name}`}
+              aria-valuenow={wProgress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden"
+            >
               <div
                 className={`h-full rounded-full ${
                   wState === 'Expired'
@@ -346,8 +353,9 @@ export function ProductDetailsPage() {
       <Modal open={editOpen} onClose={() => setEditOpen(false)} title="Edit Product Details">
         <form onSubmit={handleSaveEdit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">Product Name</label>
+            <label htmlFor="edit-product-name" className="block text-xs font-medium text-slate-700 mb-1.5">Product Name</label>
             <input
+              id="edit-product-name"
               type="text"
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
@@ -357,8 +365,9 @@ export function ProductDetailsPage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">Model Number</label>
+              <label htmlFor="edit-product-model" className="block text-xs font-medium text-slate-700 mb-1.5">Model Number</label>
               <input
+                id="edit-product-model"
                 type="text"
                 value={editModel}
                 onChange={(e) => setEditModel(e.target.value)}
@@ -367,10 +376,11 @@ export function ProductDetailsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label htmlFor="edit-product-warranty" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Warranty (months)
               </label>
               <input
+                id="edit-product-warranty"
                 type="number"
                 min={1}
                 max={120}
@@ -381,8 +391,9 @@ export function ProductDetailsPage() {
             </div>
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">Description</label>
+            <label htmlFor="edit-product-description" className="block text-xs font-medium text-slate-700 mb-1.5">Description</label>
             <textarea
+              id="edit-product-description"
               rows={3}
               value={editDesc}
               onChange={(e) => setEditDesc(e.target.value)}
