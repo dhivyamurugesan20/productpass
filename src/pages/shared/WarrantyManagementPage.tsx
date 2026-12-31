@@ -115,7 +115,14 @@ export function WarrantyManagementPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs">
-              {filtered.map((p) => {
+              {filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                    No warranties match your current search or filter.
+                  </td>
+                </tr>
+              ) : (
+              filtered.map((p) => {
                 const state = getWarrantyState(p.warrantyEndDate);
                 const days = getDaysUntil(p.warrantyEndDate);
                 const pct = getWarrantyProgress(p.warrantyStartDate, p.warrantyEndDate);
@@ -139,7 +146,14 @@ export function WarrantyManagementPage() {
                       {formatDate(p.warrantyEndDate)}
                     </td>
                     <td className="px-4 py-3 min-w-[140px]">
-                      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div
+                        role="progressbar"
+                        aria-label={`Warranty elapsed for ${p.name}`}
+                        aria-valuenow={pct}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        className="w-full h-2 bg-slate-100 rounded-full overflow-hidden"
+                      >
                         <div
                           className={`h-full rounded-full ${
                             state === 'Expired'
@@ -160,7 +174,8 @@ export function WarrantyManagementPage() {
                     </td>
                   </tr>
                 );
-              })}
+              })
+              )}
             </tbody>
           </table>
         </div>
