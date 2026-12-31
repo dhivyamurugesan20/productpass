@@ -28,11 +28,12 @@ export function CustomerDashboard() {
   const expiringWarranties = myProducts.filter(
     (p) => getWarrantyState(p.warrantyEndDate) === 'Expiring Soon'
   ).length;
+  const userEmail = user?.email.toLowerCase() || '';
   const pendingTransfers = transfers.filter(
     (t) =>
       t.status === 'Pending' &&
-      (t.toOwnerEmail.toLowerCase() === user?.email.toLowerCase() ||
-        t.fromOwnerEmail.toLowerCase() === user?.email.toLowerCase())
+      Boolean(userEmail) &&
+      (t.toOwnerEmail.toLowerCase() === userEmail || t.fromOwnerEmail.toLowerCase() === userEmail)
   );
   const myProductIds = new Set(myProducts.map((p) => p.id));
   const myServices = serviceRecords.filter((s) => myProductIds.has(s.productId));
@@ -40,7 +41,7 @@ export function CustomerDashboard() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Welcome back, ${user?.name.split(' ')[0]}`}
+        title={`Welcome back, ${user?.name.trim().split(' ')[0] || 'Customer'}`}
         subtitle="Manage your verified products, warranty coverage, service history, and ownership transfers."
         actions={
           <button
@@ -86,9 +87,8 @@ export function CustomerDashboard() {
       </div>
 
       {/* Incoming transfer banner */}
-      {pendingTransfers.some(
-        (t) => t.toOwnerEmail.toLowerCase() === user?.email.toLowerCase()
-      ) && (
+      {Boolean(userEmail) &&
+        pendingTransfers.some((t) => t.toOwnerEmail.toLowerCase() === userEmail) && (
         <div className="bg-indigo-50/80 border border-indigo-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-indigo-950">
