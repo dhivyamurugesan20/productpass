@@ -14,7 +14,7 @@ export function QRCodeDetailsPage() {
 
   if (!product) {
     return (
-      <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
+      <div role="status" className="bg-white border border-slate-200 rounded-xl p-10 text-center">
         <p className="text-sm font-semibold text-slate-900">Product not found</p>
         <Link
           to="/products"
@@ -29,7 +29,7 @@ export function QRCodeDetailsPage() {
   return (
     <div className="max-w-3xl space-y-6">
       <Link
-        to={`/products/${product.id}`}
+        to={`/products/${encodeURIComponent(product.id)}`}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
