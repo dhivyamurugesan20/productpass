@@ -93,10 +93,11 @@ export function ServiceDashboard() {
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
-              type="text"
+              type="search"
               value={lookup}
               onChange={(e) => setLookup(e.target.value)}
               placeholder="e.g. NCBP4X910284 or PP-2026-1001"
+              aria-label="Product ID or serial number"
               className="w-full h-9 pl-9 pr-3 text-sm font-mono bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
             />
           </div>
@@ -107,7 +108,11 @@ export function ServiceDashboard() {
             Inspect Product
           </button>
         </form>
-        {notFoundMsg && <p className="text-xs text-rose-600 mt-2">{notFoundMsg}</p>}
+        {notFoundMsg && (
+          <p role="alert" className="text-xs text-rose-600 mt-2">
+            {notFoundMsg}
+          </p>
+        )}
       </div>
 
       {/* Active Tickets */}
@@ -131,7 +136,14 @@ export function ServiceDashboard() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs">
-              {serviceRecords.map((s) => (
+              {serviceRecords.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                    No service records assigned yet.
+                  </td>
+                </tr>
+              ) : (
+              serviceRecords.map((s) => (
                 <tr key={s.id} className="hover:bg-slate-50/80">
                   <td className="px-5 py-3">
                     <div className="font-semibold text-slate-900">{s.issueSummary}</div>
@@ -157,7 +169,8 @@ export function ServiceDashboard() {
                     <StatusBadge status={s.status} />
                   </td>
                 </tr>
-              ))}
+              ))
+              )}
             </tbody>
           </table>
         </div>
