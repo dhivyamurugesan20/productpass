@@ -128,7 +128,10 @@ export function RegisterPage() {
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5">
             {error && (
-              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+              <div
+                role="alert"
+                className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"
+              >
                 {error}
               </div>
             )}
@@ -164,11 +167,14 @@ export function RegisterPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label htmlFor="register-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Full name
                 </label>
                 <input
+                  id="register-name"
                   type="text"
+                  autoComplete="name"
+                  required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Rivera"
@@ -176,11 +182,14 @@ export function RegisterPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label htmlFor="register-email" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Email address
                 </label>
                 <input
+                  id="register-email"
                   type="email"
+                  autoComplete="email"
+                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex@example.com"
@@ -208,12 +217,15 @@ export function RegisterPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label htmlFor="register-password" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Password
                 </label>
                 <div className="relative">
                   <input
+                    id="register-password"
                     type={showPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min. 6 characters"
@@ -230,11 +242,14 @@ export function RegisterPage() {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label htmlFor="register-confirm-password" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Confirm password
                 </label>
                 <input
+                  id="register-confirm-password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter password"
