@@ -104,16 +104,23 @@ export function OwnershipTransferPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+              <div
+                role="alert"
+                className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700"
+              >
                 {error}
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label
+                htmlFor="transfer-product"
+                className="block text-xs font-medium text-slate-700 mb-1.5"
+              >
                 Select Product
               </label>
               <select
+                id="transfer-product"
                 value={selectedProductId}
                 onChange={(e) => setSelectedProductId(e.target.value)}
                 className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg"
@@ -128,11 +135,16 @@ export function OwnershipTransferPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label
+                htmlFor="transfer-recipient-email"
+                className="block text-xs font-medium text-slate-700 mb-1.5"
+              >
                 New Owner Registered Email
               </label>
               <input
+                id="transfer-recipient-email"
                 type="email"
+                required
                 value={toEmail}
                 onChange={(e) => setToEmail(e.target.value)}
                 placeholder="recipient@example.com"
@@ -156,10 +168,14 @@ export function OwnershipTransferPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label
+                htmlFor="transfer-note"
+                className="block text-xs font-medium text-slate-700 mb-1.5"
+              >
                 Transfer Note (optional)
               </label>
               <textarea
+                id="transfer-note"
                 rows={2}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
