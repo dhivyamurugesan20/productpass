@@ -16,12 +16,17 @@ export function QRScannerModal({ open, onClose }: QRScannerModalProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
+  const initTimerRef = useRef<number | null>(null);
 
   const [cameraActive, setCameraActive] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [manualId, setManualId] = useState('');
 
   const stopCamera = () => {
+    if (initTimerRef.current !== null) {
+      window.clearTimeout(initTimerRef.current);
+      initTimerRef.current = null;
+    }
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
@@ -54,10 +59,13 @@ export function QRScannerModal({ open, onClose }: QRScannerModalProps) {
       });
       streamRef.current = stream;
       setCameraActive(true);
-      window.setTimeout(() => {
-        if (videoRef.current) {
+      initTimerRef.current = window.setTimeout(() => {
+        initTimerRef.current = null;
+        if (videoRef.current && streamRef.current) {
           videoRef.current.srcObject = stream;
-          videoRef.current.play().catch(() => {});
+          videoRef.current.play().catch(() => {
+            setCameraError('Could not start video preview. Use manual entry below.');
+          });
           scanFrame();
         }
       }, 60);
