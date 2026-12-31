@@ -103,6 +103,9 @@
 }
 
 @media print {
+  @page {
+    margin: 12mm;
+  }
   body * {
     visibility: hidden;
   }
