@@ -3,20 +3,32 @@ import type { WarrantyState } from '../types';
 export function addMonths(dateStr: string, months: number): string {
   const date = new Date(dateStr);
   if (Number.isNaN(date.getTime())) return dateStr;
-  date.setMonth(date.getMonth() + months);
-  return date.toISOString().split('T')[0];
+
+  const targetDay = date.getUTCDate();
+  const target = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + months, 1));
+  const lastDayOfTargetMonth = new Date(
+    Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)
+  ).getUTCDate();
+  target.setUTCDate(Math.min(targetDay, lastDayOfTargetMonth));
+
+  return target.toISOString().split('T')[0];
 }
 
 export function getDaysUntil(dateStr: string): number {
+  const target = new Date(dateStr);
+  if (Number.isNaN(target.getTime())) return 0;
+
   const now = new Date();
   now.setHours(0, 0, 0, 0);
-  const target = new Date(dateStr);
   target.setHours(0, 0, 0, 0);
   const diffMs = target.getTime() - now.getTime();
   return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 }
 
 export function getWarrantyState(warrantyEndDate: string): WarrantyState {
+  const target = new Date(warrantyEndDate);
+  if (Number.isNaN(target.getTime())) return 'Expired';
+
   const days = getDaysUntil(warrantyEndDate);
   if (days < 0) return 'Expired';
   if (days <= 60) return 'Expiring Soon';
