@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Clock, AlertTriangle, XCircle, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, Clock, AlertTriangle, XCircle, ShieldAlert, HelpCircle } from 'lucide-react';
 
 interface StatusIndicatorProps {
   status: string;
@@ -7,10 +7,11 @@ interface StatusIndicatorProps {
 }
 
 export function StatusBadge({ status, size = 'sm' }: StatusIndicatorProps) {
-  const s = status.toLowerCase();
+  const label = (status ?? '').trim() || 'Unknown';
+  const s = label.toLowerCase();
 
-  let color = 'text-slate-700';
-  let Icon = Clock;
+  let color = 'text-slate-600';
+  let Icon = HelpCircle;
 
   if (
     s === 'verified' ||
@@ -47,7 +48,7 @@ export function StatusBadge({ status, size = 'sm' }: StatusIndicatorProps) {
       } ${color}`}
     >
       <Icon className={size === 'md' ? 'w-4 h-4 shrink-0' : 'w-3.5 h-3.5 shrink-0'} aria-hidden="true" />
-      <span>{status}</span>
+      <span>{label}</span>
     </span>
   );
 }
