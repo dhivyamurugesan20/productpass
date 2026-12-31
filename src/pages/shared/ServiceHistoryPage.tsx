@@ -80,7 +80,11 @@ export function ServiceHistoryPage() {
       }
     }
 
-    return list.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    return list.sort((a, b) => {
+      const tb = new Date(b.date).getTime();
+      const ta = new Date(a.date).getTime();
+      return (Number.isNaN(tb) ? 0 : tb) - (Number.isNaN(ta) ? 0 : ta);
+    });
   }, [scopedProducts, serviceRecords, transfers, products, selectedProductId]);
 
   return (
@@ -91,8 +95,9 @@ export function ServiceHistoryPage() {
       />
 
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <label className="text-xs font-medium text-slate-600 shrink-0">Filter by Product:</label>
+        <label htmlFor="history-product-filter" className="text-xs font-medium text-slate-600 shrink-0">Filter by Product:</label>
         <select
+          id="history-product-filter"
           value={selectedProductId}
           onChange={(e) => setSelectedProductId(e.target.value)}
           className="h-9 px-3 text-sm bg-white border border-slate-200 rounded-lg max-w-md w-full"
