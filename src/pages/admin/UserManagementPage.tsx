@@ -52,12 +52,17 @@ export function UserManagementPage() {
 
   const handleAddCategory = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!catName.trim()) return;
-    addCategory(catName, catDesc || 'Registered hardware category');
+    const trimmed = catName.trim();
+    if (!trimmed) return;
+    if (categories.some((c) => c.name.toLowerCase() === trimmed.toLowerCase())) {
+      showToast('Duplicate category', `"${trimmed}" already exists.`, 'warning');
+      return;
+    }
+    addCategory(trimmed, catDesc.trim() || 'Registered hardware category');
     setCatName('');
     setCatDesc('');
     setCatModalOpen(false);
-    showToast('Category added', `${catName} is now available for product registration.`, 'success');
+    showToast('Category added', `${trimmed} is now available for product registration.`, 'success');
   };
 
   return (
@@ -231,8 +236,9 @@ export function UserManagementPage() {
       >
         <form onSubmit={handleAddCategory} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">Category name</label>
+            <label htmlFor="category-name" className="block text-xs font-medium text-slate-700 mb-1.5">Category name</label>
             <input
+              id="category-name"
               type="text"
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
@@ -242,8 +248,9 @@ export function UserManagementPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1.5">Description</label>
+            <label htmlFor="category-description" className="block text-xs font-medium text-slate-700 mb-1.5">Description</label>
             <textarea
+              id="category-description"
               value={catDesc}
               onChange={(e) => setCatDesc(e.target.value)}
               rows={3}
