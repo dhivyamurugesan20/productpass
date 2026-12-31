@@ -57,12 +57,22 @@ export function MyProductsPage() {
           title="No owned products found"
           description="Products transferred to your email address or assigned at registration will appear here."
           action={
-            <Link
-              to="/transfers"
-              className="h-9 px-4 inline-flex items-center text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700"
-            >
-              Check Incoming Transfers
-            </Link>
+            search.trim() ? (
+              <button
+                type="button"
+                onClick={() => setSearch('')}
+                className="h-9 px-4 inline-flex items-center text-xs font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 cursor-pointer"
+              >
+                Clear Search
+              </button>
+            ) : (
+              <Link
+                to="/transfers"
+                className="h-9 px-4 inline-flex items-center text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700"
+              >
+                Check Incoming Transfers
+              </Link>
+            )
           }
         />
       ) : (
@@ -88,7 +98,7 @@ export function MyProductsPage() {
                       <StatusBadge status={wState} />
                     </div>
                     <Link
-                      to={`/products/${p.id}`}
+                      to={`/products/${encodeURIComponent(p.id)}`}
                       className="block text-base font-semibold text-slate-900 hover:text-indigo-600 mt-1"
                     >
                       {p.name}
@@ -104,14 +114,14 @@ export function MyProductsPage() {
 
                   <div className="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2">
                     <Link
-                      to={`/products/${p.id}/qr`}
+                      to={`/products/${encodeURIComponent(p.id)}/qr`}
                       className="h-9 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap"
                     >
                       <QrCode className="w-3.5 h-3.5" />
                       QR Code
                     </Link>
                     <Link
-                      to={`/transfers?product=${p.id}`}
+                      to={`/transfers?product=${encodeURIComponent(p.id)}`}
                       className="h-9 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-indigo-700 bg-indigo-50/70 border border-indigo-200/70 rounded-lg hover:bg-indigo-50 whitespace-nowrap"
                     >
                       <ArrowLeftRight className="w-3.5 h-3.5" />
