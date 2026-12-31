@@ -143,6 +143,14 @@ export function CategoryDistributionChart({ products }: { products: Product[] })
     .map(([name, value]) => ({ name, value }))
     .sort((a, b) => b.value - a.value);
 
+  if (data.length === 0) {
+    return (
+      <div className="h-[220px] flex items-center justify-center text-xs text-slate-500">
+        No product category data available yet.
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col sm:flex-row items-center gap-6">
       <div className="h-[220px] w-[220px] shrink-0">
