@@ -35,10 +35,17 @@ export function ProductRegistrationPage() {
   const [error, setError] = useState<string | null>(null);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const inputEl = e.target;
+    const file = inputEl.files?.[0];
     if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Unsupported file', 'Please select a valid PNG, JPG, or WebP image.', 'warning');
+      inputEl.value = '';
+      return;
+    }
     if (file.size > 1_500_000) {
       showToast('Image too large', 'Please select an image under 1.5MB.', 'warning');
+      inputEl.value = '';
       return;
     }
     const reader = new FileReader();
@@ -46,6 +53,9 @@ export function ProductRegistrationPage() {
       if (typeof reader.result === 'string') {
         setImageUrl(reader.result);
       }
+    };
+    reader.onerror = () => {
+      showToast('Upload failed', 'Could not read the selected image file.', 'error');
     };
     reader.readAsDataURL(file);
   };
@@ -104,7 +114,10 @@ export function ProductRegistrationPage() {
         className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6"
       >
         {error && (
-          <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          <div
+            role="alert"
+            className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700"
+          >
             {error}
           </div>
         )}
