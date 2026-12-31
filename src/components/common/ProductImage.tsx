@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Laptop,
   Smartphone,
@@ -20,6 +20,10 @@ interface ProductImageProps {
 
 export function ProductImage({ src, alt, category, className = 'w-full h-40' }: ProductImageProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   const Icon = (() => {
     switch ((category || '').toLowerCase()) {
@@ -63,6 +67,7 @@ export function ProductImage({ src, alt, category, className = 'w-full h-40' }: 
     <img
       src={src}
       alt={alt}
+      loading="lazy"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={`object-cover bg-slate-100 ${className}`}
