@@ -56,7 +56,7 @@ export function PublicNavbar({ variant = 'light' }: PublicNavbarProps) {
             Lifecycle
           </a>
           <Link
-            to="/verify/PP-2026-1001"
+            to="/verify"
             className={`whitespace-nowrap shrink-0 ${isDark ? 'hover:text-white' : 'hover:text-slate-950'}`}
           >
             Verify
@@ -128,7 +128,7 @@ export function PublicFooter() {
               </a>
             </li>
             <li>
-              <Link to="/verify/PP-2026-1001" className="hover:text-white">
+              <Link to="/verify" className="hover:text-white">
                 Public Verification
               </Link>
             </li>
