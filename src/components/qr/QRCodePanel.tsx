@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useId, useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Download, Printer, Copy, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -15,6 +15,7 @@ interface QRCodePanelProps {
 
 export function QRCodePanel({ product, size = 188, showPrintHeader = true }: QRCodePanelProps) {
   const qrContainerRef = useRef<HTMLDivElement>(null);
+  const verifyUrlInputId = useId();
   const { showToast } = useToast();
   const verifyUrl = getVerificationUrl(product.id);
 
@@ -74,11 +75,12 @@ export function QRCodePanel({ product, size = 188, showPrintHeader = true }: QRC
       </div>
 
       <div className="mt-4">
-        <label className="block text-[11px] font-medium text-slate-500 mb-1">
+        <label htmlFor={verifyUrlInputId} className="block text-[11px] font-medium text-slate-500 mb-1">
           Verification URL
         </label>
         <div className="flex items-center gap-2">
           <input
+            id={verifyUrlInputId}
             type="text"
             readOnly
             value={verifyUrl}
