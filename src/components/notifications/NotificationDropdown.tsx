@@ -21,8 +21,17 @@ export function NotificationDropdown() {
         setOpen(false);
       }
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+      }
+    };
     document.addEventListener('mousedown', onDocClick);
-    return () => document.removeEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   return (
@@ -32,6 +41,8 @@ export function NotificationDropdown() {
         onClick={() => setOpen((o) => !o)}
         className="relative h-9 w-9 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 cursor-pointer"
         aria-label={`Notifications (${unreadCount} unread)`}
+        aria-expanded={open}
+        aria-haspopup="menu"
       >
         <Bell className="w-4 h-4" />
         {unreadCount > 0 && (
