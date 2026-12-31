@@ -37,7 +37,14 @@ export function PublicVerifyPage() {
   const lastVerifiedKeyRef = useRef<string>('');
 
   useEffect(() => {
-    const id = productId ? decodeURIComponent(productId) : '';
+    let id = '';
+    if (productId) {
+      try {
+        id = decodeURIComponent(productId);
+      } catch {
+        id = productId;
+      }
+    }
     setQuery(id);
     if (!id) {
       setResult(null);
@@ -102,6 +109,7 @@ export function PublicVerifyPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Enter Product ID (e.g. PP-2026-1001) or serial number"
+                aria-label="Product ID or serial number"
                 className="w-full h-11 pl-10 pr-3 text-sm font-mono bg-transparent text-white placeholder:text-slate-400 focus:outline-none"
               />
             </div>
