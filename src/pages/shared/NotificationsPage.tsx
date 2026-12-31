@@ -121,8 +121,9 @@ export function NotificationsPage() {
                     onClick={() => markNotificationRead(n.id)}
                     className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
                     title="Mark as read"
+                    aria-label={`Mark "${n.title}" as read`}
                   >
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 )}
                 <button
@@ -130,8 +131,9 @@ export function NotificationsPage() {
                   onClick={() => deleteNotification(n.id)}
                   className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-slate-200 text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"
                   title="Delete notification"
+                  aria-label={`Delete notification "${n.title}"`}
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
