@@ -34,7 +34,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const db = storageService.loadDatabase();
     const sessionId = storageService.getSessionUserId();
     if (!sessionId) return null;
-    return db.users.find((u) => u.id === sessionId && u.status === 'active') ?? null;
+    const activeUser = db.users.find((u) => u.id === sessionId && u.status === 'active') ?? null;
+    if (!activeUser) {
+      storageService.setSessionUserId(null);
+    }
+    return activeUser;
   });
 
   const persistUsers = useCallback((nextUsers: User[]) => {
@@ -48,7 +52,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const db = storageService.loadDatabase();
     setUsers(db.users);
     if (user) {
-      const updated = db.users.find((u) => u.id === user.id) ?? null;
+      const updated = db.users.find((u) => u.id === user.id && u.status === 'active') ?? null;
+      if (!updated) {
+        storageService.setSessionUserId(null);
+      }
       setUser(updated);
     }
   }, [user]);
