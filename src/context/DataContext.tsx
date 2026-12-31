@@ -210,6 +210,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         products: db.products.filter((p) => p.id !== productId),
         serviceRecords: db.serviceRecords.filter((s) => s.productId !== productId),
         transfers: db.transfers.filter((t) => t.productId !== productId),
+        verificationLogs: db.verificationLogs.filter((v) => v.productId !== productId),
       }));
       syncStateFromDb(nextDb);
     },
@@ -519,13 +520,20 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const addCategory = useCallback(
     (name: string, description: string) => {
-      const nextDb = saveDbSlice((db) => ({
-        ...db,
-        categories: [
-          ...db.categories,
-          { id: generateId('CAT'), name: name.trim(), description: description.trim() },
-        ],
-      }));
+      const trimmedName = name.trim();
+      if (!trimmedName) return;
+      const nextDb = saveDbSlice((db) => {
+        if (db.categories.some((c) => c.name.toLowerCase() === trimmedName.toLowerCase())) {
+          return db;
+        }
+        return {
+          ...db,
+          categories: [
+            ...db.categories,
+            { id: generateId('CAT'), name: trimmedName, description: description.trim() },
+          ],
+        };
+      });
       syncStateFromDb(nextDb);
     },
     [syncStateFromDb]
