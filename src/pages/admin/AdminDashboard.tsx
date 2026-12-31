@@ -37,6 +37,9 @@ export function AdminDashboard() {
     (p) => getWarrantyState(p.warrantyEndDate) !== 'Expired'
   ).length;
   const pendingTransfers = transfers.filter((t) => t.status === 'Pending');
+  const activeServiceTickets = serviceRecords.filter(
+    (s) => s.status === 'Pending' || s.status === 'In Progress'
+  );
   const flaggedProducts = products.filter((p) => p.registrationStatus === 'Flagged');
 
   const handleExport = () => {
@@ -243,32 +246,38 @@ export function AdminDashboard() {
             </Link>
           </div>
           <div className="divide-y divide-slate-100 px-5">
-            {pendingTransfers.map((t) => (
-              <div key={t.id} className="py-3.5 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-slate-900 truncate">{t.productName}</p>
-                  <p className="text-[11px] text-slate-500 truncate mt-0.5">
-                    {t.fromOwnerName} → {t.toOwnerName}
-                  </p>
-                </div>
-                <StatusBadge status={t.status} />
-              </div>
-            ))}
-            {serviceRecords
-              .filter((s) => s.status === 'Pending' || s.status === 'In Progress')
-              .map((s) => (
-                <div key={s.id} className="py-3.5 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 truncate">
-                      {s.issueSummary}
-                    </p>
-                    <p className="text-[11px] text-slate-500 truncate mt-0.5">
-                      {s.productName} · {s.serviceCenterName}
-                    </p>
+            {pendingTransfers.length === 0 && activeServiceTickets.length === 0 ? (
+              <p className="py-8 text-center text-xs text-slate-500">
+                No pending transfer requests or active service tickets.
+              </p>
+            ) : (
+              <>
+                {pendingTransfers.map((t) => (
+                  <div key={t.id} className="py-3.5 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-slate-900 truncate">{t.productName}</p>
+                      <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                        {t.fromOwnerName} → {t.toOwnerName}
+                      </p>
+                    </div>
+                    <StatusBadge status={t.status} />
                   </div>
-                  <StatusBadge status={s.status} />
-                </div>
-              ))}
+                ))}
+                {activeServiceTickets.map((s) => (
+                  <div key={s.id} className="py-3.5 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-slate-900 truncate">
+                        {s.issueSummary}
+                      </p>
+                      <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                        {s.productName} · {s.serviceCenterName}
+                      </p>
+                    </div>
+                    <StatusBadge status={s.status} />
+                  </div>
+                ))}
+              </>
+            )}
           </div>
         </div>
       </div>
