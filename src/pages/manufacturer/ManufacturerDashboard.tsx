@@ -117,39 +117,47 @@ export function ManufacturerDashboard() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs">
-              {scopeProducts.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-50/80">
-                  <td className="px-5 py-3">
-                    <Link
-                      to={`/products/${p.id}`}
-                      className="font-semibold text-slate-900 hover:text-indigo-600"
-                    >
-                      {p.name}
-                    </Link>
-                    <div className="text-[11px] text-slate-500">{p.category}</div>
-                  </td>
-                  <td className="px-4 py-3 font-mono text-slate-600">
-                    <div>{p.modelNumber}</div>
-                    <div className="text-[11px] text-slate-400">{p.serialNumber}</div>
-                  </td>
-                  <td className="px-4 py-3 text-slate-600 tabular-nums whitespace-nowrap">
-                    {formatDate(p.manufacturingDate)}
-                  </td>
-                  <td className="px-4 py-3 text-slate-700 tabular-nums">{p.verificationCount}</td>
-                  <td className="px-4 py-3">
-                    <StatusBadge status={p.registrationStatus} />
-                  </td>
-                  <td className="px-5 py-3 text-right">
-                    <Link
-                      to={`/products/${p.id}/qr`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50/70 border border-indigo-200/70 rounded-md hover:bg-indigo-50 whitespace-nowrap"
-                    >
-                      <QrCode className="w-3.5 h-3.5" />
-                      QR Label
-                    </Link>
+              {scopeProducts.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                    No hardware products have been registered yet.
                   </td>
                 </tr>
-              ))}
+              ) : (
+                scopeProducts.map((p) => (
+                  <tr key={p.id} className="hover:bg-slate-50/80">
+                    <td className="px-5 py-3">
+                      <Link
+                        to={`/products/${encodeURIComponent(p.id)}`}
+                        className="font-semibold text-slate-900 hover:text-indigo-600"
+                      >
+                        {p.name}
+                      </Link>
+                      <div className="text-[11px] text-slate-500">{p.category}</div>
+                    </td>
+                    <td className="px-4 py-3 font-mono text-slate-600">
+                      <div>{p.modelNumber}</div>
+                      <div className="text-[11px] text-slate-400">{p.serialNumber}</div>
+                    </td>
+                    <td className="px-4 py-3 text-slate-600 tabular-nums whitespace-nowrap">
+                      {formatDate(p.manufacturingDate)}
+                    </td>
+                    <td className="px-4 py-3 text-slate-700 tabular-nums">{p.verificationCount}</td>
+                    <td className="px-4 py-3">
+                      <StatusBadge status={p.registrationStatus} />
+                    </td>
+                    <td className="px-5 py-3 text-right">
+                      <Link
+                        to={`/products/${encodeURIComponent(p.id)}/qr`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50/70 border border-indigo-200/70 rounded-md hover:bg-indigo-50 whitespace-nowrap"
+                      >
+                        <QrCode className="w-3.5 h-3.5" aria-hidden="true" />
+                        QR Label
+                      </Link>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
