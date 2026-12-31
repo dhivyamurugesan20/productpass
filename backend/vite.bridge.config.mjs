@@ -13,12 +13,22 @@ export default defineConfig((env) =>
         transformIndexHtml: () => [
           {
             tag: 'script',
-            children: fs.readFileSync(new URL('./bridge.js', import.meta.url), 'utf8'),
+            children: fs.existsSync(new URL('./bridge.js', import.meta.url))
+              ? fs.readFileSync(new URL('./bridge.js', import.meta.url), 'utf8')
+              : 'console.error("[ProductPass] Missing backend/bridge.js");',
             injectTo: 'head',
           },
         ],
       },
     ],
-    server: { port: 3000, proxy: { '/api': 'http://127.0.0.1:4000' } },
+    server: {
+      port: 3000,
+      proxy: {
+        '/api': {
+          target: 'http://127.0.0.1:4000',
+          changeOrigin: true,
+        },
+      },
+    },
   }),
 );
