@@ -24,7 +24,7 @@ export function NotFoundPage() {
             Return Home
           </Link>
           <Link
-            to="/verify/PP-2026-1001"
+            to="/verify"
             className="h-10 px-5 inline-flex items-center text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
           >
             Verify a Product
