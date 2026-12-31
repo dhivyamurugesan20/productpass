@@ -78,7 +78,7 @@ function getNavItems(role: UserRole): NavItem[] {
     { to: '/transfers', label: 'Transfers', icon: ArrowLeftRight },
     { to: '/warranties', label: 'Warranties', icon: ShieldCheck },
     { to: '/service-history', label: 'Service History', icon: History },
-    { to: '/verify/PP-2026-1001', label: 'Verify Identity', icon: QrCode },
+    { to: '/verify', label: 'Verify Identity', icon: QrCode },
     { to: '/notifications', label: 'Notifications', icon: Bell },
     { to: '/profile', label: 'Settings', icon: Settings },
   ];
@@ -107,8 +107,19 @@ export function AppLayout() {
         setSearchFocused(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        setProfileOpen(false);
+        setSearchFocused(false);
+      }
+    };
     document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const navItems = useMemo(() => (user ? getNavItems(user.role) : []), [user]);
